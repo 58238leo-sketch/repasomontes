@@ -16,8 +16,4 @@ class EvaluadorPrimo:
                     self.es_primo = False
                     break
 
-    def imprimir_resultado(self):
-        if self.es_primo:
-            print(f"El número {self.numero} sí es primo.")
-        else:
-            print(f"El número {self.numero} no es primo.")
+    

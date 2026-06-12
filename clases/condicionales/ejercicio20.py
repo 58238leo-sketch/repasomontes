@@ -22,6 +22,4 @@ class CalculadoraIMC:
         else:
             self.nivel = "Obesidad"
 
-    def imprimir_resultado(self):
-        print(f"\nTu índice de masa corporal es {self.imc:.2f}")
-        print(f"Nivel de peso: {self.nivel}")
+    

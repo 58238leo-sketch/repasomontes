@@ -17,5 +17,4 @@ class SerieExponencial:
         # Multiplica el resultado final por 1/3
         self.serie = (1/3) * self.serie
 
-    def imprimir_resultado(self):
-        print("Resultado de la serie =", round(self.serie, 8))
+    

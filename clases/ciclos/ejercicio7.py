@@ -2,11 +2,9 @@ class TablaMultiplicar:
     def __init__(self, numero):
         self.numero = numero
 
-    def leer_datos(self):
-        self.numero = int(input("Ingresa un número: "))
-
-    def imprimir_tabla(self):
-        # El ciclo y las impresiones se ejecutan directamente aquí
+    def obtener_resultados_lista(self):
+        # Esta función genera las líneas de la tabla y las devuelve en una lista
+        lineas = []
         for i in range(1, 11):
-            resultado = self.numero * i
-            print(self.numero, "x", i, "=", resultado)
+            lineas.append(f"{self.numero} x {i} = {self.numero * i}")
+        return lineas

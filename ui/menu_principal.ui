@@ -1,0 +1,831 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MenuPrincipal</class>
+ <widget class="QMainWindow" name="MenuPrincipal">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>448</width>
+    <height>344</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* ╔══════════════════════════════════════════════════════╗
+   ║   HOJA DE ESTILOS  –  MenuPrincipal (Qt Designer)   ║
+   ║   Tema: Soft Dark + Acentos Verde Lima &amp; Coral       ║
+   ║   Fuente grande, interactivo, amigable               ║
+   ╚══════════════════════════════════════════════════════╝ */
+
+/* ─────────────────────────────────────────────────────────
+   BASE GLOBAL
+───────────────────────────────────────────────────────── */
+* {
+    font-family: &quot;Segoe UI Semibold&quot;, &quot;Ubuntu Medium&quot;, &quot;Cantarell&quot;, sans-serif;
+    font-size: 15px;
+    color: #EEF2F7;
+    outline: none;
+}
+
+/* ─────────────────────────────────────────────────────────
+   QMainWindow  (MenuPrincipal)
+───────────────────────────────────────────────────────── */
+QMainWindow {
+    background-color: #1C2331;
+}
+
+QMainWindow::separator {
+    background-color: #2E3D54;
+    width: 3px;
+    height: 3px;
+}
+
+QMainWindow::separator:hover {
+    background-color: #A8E063;
+}
+
+/* ─────────────────────────────────────────────────────────
+   QWidget  (centralwidget – área de trabajo)
+───────────────────────────────────────────────────────── */
+QWidget {
+    background-color: #232E40;
+    color: #EEF2F7;
+    selection-background-color: #A8E063;
+    selection-color: #1C2331;
+}
+
+/* ─────────────────────────────────────────────────────────
+   QMenuBar  (menubar)
+   Barra superior con degradado sutil
+───────────────────────────────────────────────────────── */
+QMenuBar {
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #2B3A52,
+        stop:1 #1C2A3E
+    );
+    color: #C9D9EE;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    padding: 4px 8px;
+    border-bottom: 3px solid #A8E063;
+    spacing: 4px;
+}
+
+QMenuBar::item {
+    background: transparent;
+    color: #C9D9EE;
+    padding: 9px 20px;
+    border-radius: 7px;
+}
+
+QMenuBar::item:selected {
+    background-color: #344D6E;
+    color: #A8E063;
+}
+
+QMenuBar::item:pressed {
+    background-color: #A8E063;
+    color: #1C2331;
+    border-radius: 7px;
+}
+
+/* ─────────────────────────────────────────────────────────
+   QMenu  –  Todos los menús:
+             menumenus / menubasicos / menucondicionales
+             menuciclos / (y los que continúan en el scroll)
+───────────────────────────────────────────────────────── */
+QMenu {
+    background-color: #253447;
+    color: #EEF2F7;
+    font-size: 15px;
+    font-weight: 500;
+    border: 1px solid #344D6E;
+    border-radius: 12px;
+    padding: 8px 0px;
+}
+
+/* ── Ítem normal ── */
+QMenu::item {
+    background: transparent;
+    color: #C9D9EE;
+    padding: 10px 40px 10px 24px;
+    margin: 2px 8px;
+    border-radius: 7px;
+    min-width: 180px;
+}
+
+/* ── Hover / seleccionado ── */
+QMenu::item:selected {
+    background-color: #2E4A6A;
+    color: #A8E063;
+    border-left: 3px solid #A8E063;
+    padding-left: 21px;
+}
+
+/* ── Presionado ── */
+QMenu::item:pressed {
+    background-color: #A8E063;
+    color: #1C2331;
+    font-weight: 700;
+}
+
+/* ── Deshabilitado ── */
+QMenu::item:disabled {
+    color: #3E5470;
+    background: transparent;
+}
+
+/* ── Separador (separator / QAction tipo separador) ── */
+QMenu::separator {
+    height: 2px;
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0   transparent,
+        stop:0.15 #344D6E,
+        stop:0.85 #344D6E,
+        stop:1   transparent
+    );
+    margin: 6px 18px;
+}
+
+/* ── Flecha de submenú ── */
+QMenu::right-arrow {
+    width: 10px;
+    height: 10px;
+    margin-right: 10px;
+    image: none;
+    border-top: 2px solid #A8E063;
+    border-right: 2px solid #A8E063;
+}
+
+/* ── Check / radio dentro del menú ── */
+QMenu::indicator {
+    width: 16px;
+    height: 16px;
+    margin-left: 8px;
+    border-radius: 3px;
+    border: 2px solid #344D6E;
+}
+
+QMenu::indicator:checked {
+    background-color: #A8E063;
+    border-color: #A8E063;
+}
+
+/* ─────────────────────────────────────────────────────────
+   QAction via QToolBar (por si se usan botones de acción)
+   Cubre: actionejercicio1–25, actionsalir_2, actionsalir_3…
+───────────────────────────────────────────────────────── */
+QToolBar {
+    background-color: #1C2A3E;
+    border-bottom: 2px solid #344D6E;
+    padding: 4px;
+    spacing: 4px;
+}
+
+QToolBar::separator {
+    width: 2px;
+    background: #344D6E;
+    margin: 4px 6px;
+}
+
+QToolBar QToolButton {
+    background-color: transparent;
+    color: #C9D9EE;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 7px;
+    border: none;
+}
+
+QToolBar QToolButton:hover {
+    background-color: #2E4A6A;
+    color: #A8E063;
+}
+
+QToolBar QToolButton:pressed {
+    background-color: #A8E063;
+    color: #1C2331;
+}
+
+QToolBar QToolButton:checked {
+    background-color: #344D6E;
+    color: #A8E063;
+    border-bottom: 2px solid #A8E063;
+}
+
+/* ─────────────────────────────────────────────────────────
+   QStatusBar
+───────────────────────────────────────────────────────── */
+QStatusBar {
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #1C2A3E,
+        stop:1 #141D2B
+    );
+    color: #5F7A99;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+    padding: 4px 14px;
+    border-top: 2px solid #2E3D54;
+}
+
+QStatusBar::item {
+    border: none;
+}
+
+QStatusBar QLabel {
+    color: #7A9ABF;
+    font-size: 13px;
+    padding: 0 8px;
+}
+
+/* ─────────────────────────────────────────────────────────
+   CONTROLES GENERALES dentro de QWidget
+───────────────────────────────────────────────────────── */
+
+/* ── Botones principales ── */
+QPushButton {
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #2E4A6A,
+        stop:1 #253447
+    );
+    color: #EEF2F7;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 11px 28px;
+    border: 1px solid #3D5F85;
+    border-radius: 9px;
+    letter-spacing: 0.3px;
+}
+
+QPushButton:hover {
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #A8E063,
+        stop:1 #80CC44
+    );
+    color: #1C2331;
+    border-color: #A8E063;
+}
+
+QPushButton:pressed {
+    background-color: #6DBF2E;
+    color: #1C2331;
+    border-color: #6DBF2E;
+    padding-top: 13px;
+    padding-bottom: 9px;
+}
+
+QPushButton:disabled {
+    background-color: #1E2D3F;
+    color: #364D66;
+    border-color: #2A3D55;
+}
+
+/* ── Botón de &quot;Salir&quot; (actionsalir) – acento coral ── */
+QPushButton[objectName=&quot;actionsalir_2&quot;],
+QPushButton[objectName=&quot;actionsalir_3&quot;] {
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #FF6B6B,
+        stop:1 #CC4444
+    );
+    color: #FFFFFF;
+    border-color: #FF6B6B;
+}
+
+QPushButton[objectName=&quot;actionsalir_2&quot;]:hover,
+QPushButton[objectName=&quot;actionsalir_3&quot;]:hover {
+    background-color: #FF8E8E;
+    border-color: #FF8E8E;
+}
+
+/* Ítem de salir también en el menú */
+QMenu::item[text*=&quot;salir&quot;],
+QMenu::item[text*=&quot;Salir&quot;],
+QMenu::item[text*=&quot;SALIR&quot;] {
+    color: #FF6B6B;
+    font-weight: 700;
+}
+
+QMenu::item[text*=&quot;salir&quot;]:selected,
+QMenu::item[text*=&quot;Salir&quot;]:selected {
+    background-color: #5C1A1A;
+    color: #FF8E8E;
+    border-left: 3px solid #FF6B6B;
+}
+
+/* ── Campos de entrada ── */
+QLineEdit,
+QTextEdit,
+QPlainTextEdit {
+    background-color: #1C2A3E;
+    color: #EEF2F7;
+    font-size: 15px;
+    border: 2px solid #2E4060;
+    border-radius: 7px;
+    padding: 9px 13px;
+    selection-background-color: #A8E063;
+    selection-color: #1C2331;
+}
+
+QLineEdit:focus,
+QTextEdit:focus,
+QPlainTextEdit:focus {
+    border-color: #A8E063;
+    background-color: #21334A;
+}
+
+QLineEdit:hover,
+QTextEdit:hover {
+    border-color: #3D5F85;
+}
+
+/* ── Etiquetas ── */
+QLabel {
+    background: transparent;
+    color: #C9D9EE;
+    font-size: 15px;
+}
+
+/* ── ComboBox ── */
+QComboBox {
+    background-color: #1C2A3E;
+    color: #EEF2F7;
+    font-size: 15px;
+    border: 2px solid #2E4060;
+    border-radius: 7px;
+    padding: 8px 14px;
+    min-width: 110px;
+}
+
+QComboBox:hover {
+    border-color: #A8E063;
+}
+
+QComboBox:focus {
+    border-color: #A8E063;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 30px;
+    border-radius: 0 7px 7px 0;
+    background-color: #253447;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #253447;
+    color: #EEF2F7;
+    border: 1px solid #344D6E;
+    border-radius: 8px;
+    selection-background-color: #A8E063;
+    selection-color: #1C2331;
+    padding: 4px;
+    outline: none;
+}
+
+/* ── SpinBox ── */
+QSpinBox,
+QDoubleSpinBox {
+    background-color: #1C2A3E;
+    color: #EEF2F7;
+    font-size: 15px;
+    border: 2px solid #2E4060;
+    border-radius: 7px;
+    padding: 8px 10px;
+}
+
+QSpinBox:focus,
+QDoubleSpinBox:focus {
+    border-color: #A8E063;
+}
+
+QSpinBox::up-button,
+QDoubleSpinBox::up-button {
+    background-color: #2E4A6A;
+    border-radius: 0 5px 0 0;
+    width: 22px;
+}
+
+QSpinBox::down-button,
+QDoubleSpinBox::down-button {
+    background-color: #2E4A6A;
+    border-radius: 0 0 5px 0;
+    width: 22px;
+}
+
+QSpinBox::up-button:hover,
+QDoubleSpinBox::up-button:hover,
+QSpinBox::down-button:hover,
+QDoubleSpinBox::down-button:hover {
+    background-color: #A8E063;
+}
+
+/* ── CheckBox &amp; RadioButton ── */
+QCheckBox,
+QRadioButton {
+    color: #C9D9EE;
+    font-size: 15px;
+    spacing: 8px;
+}
+
+QCheckBox::indicator,
+QRadioButton::indicator {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #3D5F85;
+    border-radius: 4px;
+    background-color: #1C2A3E;
+}
+
+QRadioButton::indicator {
+    border-radius: 9px;
+}
+
+QCheckBox::indicator:checked,
+QRadioButton::indicator:checked {
+    background-color: #A8E063;
+    border-color: #A8E063;
+}
+
+QCheckBox::indicator:hover,
+QRadioButton::indicator:hover {
+    border-color: #A8E063;
+}
+
+/* ── GroupBox ── */
+QGroupBox {
+    background-color: #1E2D40;
+    border: 2px solid #2E4060;
+    border-radius: 10px;
+    margin-top: 18px;
+    padding: 14px 10px 10px 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #A8E063;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 14px;
+    padding: 0 8px;
+    background-color: #1E2D40;
+    color: #A8E063;
+}
+
+/* ── TabWidget ── */
+QTabWidget::pane {
+    background-color: #1E2D40;
+    border: 2px solid #2E4060;
+    border-radius: 0 10px 10px 10px;
+}
+
+QTabBar::tab {
+    background-color: #1C2A3E;
+    color: #7A9ABF;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 22px;
+    border: 1px solid #2E4060;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    margin-right: 3px;
+}
+
+QTabBar::tab:selected {
+    background-color: #2E4A6A;
+    color: #A8E063;
+    border-color: #344D6E;
+    border-bottom: 2px solid #A8E063;
+}
+
+QTabBar::tab:hover:!selected {
+    background-color: #253447;
+    color: #C9D9EE;
+}
+
+/* ── ScrollBar ── */
+QScrollBar:vertical {
+    background-color: #141D2B;
+    width: 11px;
+    border-radius: 6px;
+    margin: 0;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #2E4060;
+    border-radius: 6px;
+    min-height: 32px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #A8E063;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0;
+    background: none;
+}
+
+QScrollBar:horizontal {
+    background-color: #141D2B;
+    height: 11px;
+    border-radius: 6px;
+    margin: 0;
+}
+
+QScrollBar::handle:horizontal {
+    background-color: #2E4060;
+    border-radius: 6px;
+    min-width: 32px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background-color: #A8E063;
+}
+
+QScrollBar::add-line:horizontal,
+QScrollBar::sub-line:horizontal {
+    width: 0;
+    background: none;
+}
+
+/* ── ToolTip ── */
+QToolTip {
+    background-color: #1C2A3E;
+    color: #A8E063;
+    border: 1px solid #A8E063;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* ── MessageBox ── */
+QMessageBox {
+    background-color: #1C2331;
+}
+
+QMessageBox QLabel {
+    color: #EEF2F7;
+    font-size: 15px;
+}
+
+QMessageBox QPushButton {
+    min-width: 90px;
+    min-height: 36px;
+}
+
+/* ── ProgressBar ── */
+QProgressBar {
+    background-color: #1C2A3E;
+    border: 2px solid #2E4060;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #EEF2F7;
+    text-align: center;
+    height: 20px;
+}
+
+QProgressBar::chunk {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0 #6DBF2E,
+        stop:1 #A8E063
+    );
+    border-radius: 6px;
+}
+
+/* ── Dialog base ── */
+QDialog {
+    background-color: #1C2331;
+    border: 1px solid #2E4060;
+    border-radius: 10px;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget"/>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>448</width>
+     <height>49</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menumenus">
+    <property name="title">
+     <string>Repaso</string>
+    </property>
+    <widget class="QMenu" name="menubasicos">
+     <property name="title">
+      <string>Basicos</string>
+     </property>
+     <addaction name="actionejercicio1"/>
+     <addaction name="actionejercicio2"/>
+     <addaction name="actionejercicio3"/>
+     <addaction name="separator"/>
+    </widget>
+    <widget class="QMenu" name="menucondicionales">
+     <property name="title">
+      <string>Condicionales</string>
+     </property>
+     <addaction name="actionejercicio4"/>
+     <addaction name="actionejercicio14"/>
+     <addaction name="actionejercicio17"/>
+     <addaction name="actionejercicio18"/>
+     <addaction name="actionejercicio20"/>
+     <addaction name="actionejercicio24"/>
+     <addaction name="separator"/>
+    </widget>
+    <widget class="QMenu" name="menuciclos">
+     <property name="title">
+      <string>Ciclos</string>
+     </property>
+     <addaction name="actionejercicio5"/>
+     <addaction name="actionejercicio6"/>
+     <addaction name="actionejercicio7"/>
+     <addaction name="actionejercicio8"/>
+     <addaction name="actionejercicio9"/>
+     <addaction name="actionejercicio10"/>
+     <addaction name="actionejercicio11"/>
+     <addaction name="actionejercicio12"/>
+     <addaction name="actionejercicio13"/>
+     <addaction name="actionejercicio15"/>
+     <addaction name="actionejercicio16"/>
+     <addaction name="actionejercicio19"/>
+     <addaction name="actionejercicio21"/>
+     <addaction name="actionejercicio22"/>
+     <addaction name="actionejercicio23"/>
+     <addaction name="actionejercicio25"/>
+     <addaction name="separator"/>
+    </widget>
+    <addaction name="menubasicos"/>
+    <addaction name="menucondicionales"/>
+    <addaction name="menuciclos"/>
+    <addaction name="separator"/>
+    <addaction name="actionsalir"/>
+   </widget>
+   <addaction name="menumenus"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <action name="actionsalir">
+   <property name="text">
+    <string>salir</string>
+   </property>
+  </action>
+  <action name="actionejercicio1">
+   <property name="text">
+    <string>ejercicio1</string>
+   </property>
+  </action>
+  <action name="actionejercicio2">
+   <property name="text">
+    <string>ejercicio2</string>
+   </property>
+  </action>
+  <action name="actionejercicio3">
+   <property name="text">
+    <string>ejercicio3</string>
+   </property>
+  </action>
+  <action name="actionsalir_2">
+   <property name="text">
+    <string>salir</string>
+   </property>
+  </action>
+  <action name="actionejercicio4">
+   <property name="text">
+    <string>ejercicio4</string>
+   </property>
+  </action>
+  <action name="actionejercicio14">
+   <property name="text">
+    <string>ejercicio14</string>
+   </property>
+  </action>
+  <action name="actionejercicio17">
+   <property name="text">
+    <string>ejercicio17</string>
+   </property>
+  </action>
+  <action name="actionejercicio18">
+   <property name="text">
+    <string>ejercicio18</string>
+   </property>
+  </action>
+  <action name="actionejercicio20">
+   <property name="text">
+    <string>ejercicio20</string>
+   </property>
+  </action>
+  <action name="actionejercicio24">
+   <property name="text">
+    <string>ejercicio24</string>
+   </property>
+  </action>
+  <action name="actionsalir_3">
+   <property name="text">
+    <string>salir</string>
+   </property>
+  </action>
+  <action name="actionejercicio5">
+   <property name="text">
+    <string>ejercicio5</string>
+   </property>
+  </action>
+  <action name="actionejercicio6">
+   <property name="text">
+    <string>ejercicio6</string>
+   </property>
+  </action>
+  <action name="actionejercicio7">
+   <property name="text">
+    <string>ejercicio7</string>
+   </property>
+  </action>
+  <action name="actionejercicio8">
+   <property name="text">
+    <string>ejercicio8</string>
+   </property>
+  </action>
+  <action name="actionejercicio9">
+   <property name="text">
+    <string>ejercicio9</string>
+   </property>
+  </action>
+  <action name="actionejercicio10">
+   <property name="text">
+    <string>ejercicio10</string>
+   </property>
+  </action>
+  <action name="actionejercicio11">
+   <property name="text">
+    <string>ejercicio11</string>
+   </property>
+  </action>
+  <action name="actionejercicio12">
+   <property name="text">
+    <string>ejercicio12</string>
+   </property>
+  </action>
+  <action name="actionejercicio13">
+   <property name="text">
+    <string>ejercicio13</string>
+   </property>
+  </action>
+  <action name="actionejercicio15">
+   <property name="text">
+    <string>ejercicio15</string>
+   </property>
+  </action>
+  <action name="actionejercicio16">
+   <property name="text">
+    <string>ejercicio16</string>
+   </property>
+  </action>
+  <action name="actionejercicio19">
+   <property name="text">
+    <string>ejercicio19</string>
+   </property>
+  </action>
+  <action name="actionejercicio21">
+   <property name="text">
+    <string>ejercicio21</string>
+   </property>
+  </action>
+  <action name="actionejercicio22">
+   <property name="text">
+    <string>ejercicio22</string>
+   </property>
+  </action>
+  <action name="actionejercicio23">
+   <property name="text">
+    <string>ejercicio23</string>
+   </property>
+  </action>
+  <action name="actionejercicio25">
+   <property name="text">
+    <string>ejercicio25</string>
+   </property>
+  </action>
+  <action name="actionsalir_4">
+   <property name="text">
+    <string>salir</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

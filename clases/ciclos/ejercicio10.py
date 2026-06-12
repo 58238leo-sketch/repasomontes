@@ -1,12 +1,12 @@
-class ContadorAños:
+class ContadorAnos:
     def __init__(self, edad):
         self.edad = edad
 
-    def leer_datos(self):
-        self.edad = int(input("¿Cuántos años tienes? "))
-
-    def imprimir_años(self):
-        print("\nLos años que has cumplido son:")
+    def contar_años(self):
+        texto_final = "Los años que has cumplido son:\n"
+        
         # Ciclo que recorre desde 1 hasta la edad ingresada
         for i in range(1, self.edad + 1):
-            print(f"Año {i}")
+            texto_final += f"Año {i}\n"
+            
+        return texto_final

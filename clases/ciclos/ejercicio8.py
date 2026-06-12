@@ -1,19 +1,18 @@
-class TablasMultiplicarCompletas:
+class TablasCompletas:
     def __init__(self):
-        
-        self.rango_tablas = range(1, 11)
+        pass  # No necesitamos recibir parámetros para este ejercicio
 
-    def leer_datos(self):
-       
-        print("Generando las tablas de multiplicar automáticamente...\n")
-
-    def imprimir_tablas(self):
+    def generar_todas_las_tablas(self):
+        texto_final = ""
         
-        for numero in self.rango_tablas:
-            print("Tabla del", numero)
+        # Ciclo externo: va del 1 al 10 (las tablas)
+        for tabla in range(1, 11):
+            texto_final += f"--- TABLA DEL {tabla} ---\n"
             
+            # Ciclo interno: va del 1 al 10 (los multiplicadores de cada tabla)
             for i in range(1, 11):
-                resultado = numero * i
-                print(numero, "x", i, "=", resultado)
-                
-            print()
+                texto_final += f"{tabla} x {i} = {tabla * i}\n"
+            
+            texto_final += "\n" # Espacio en blanco entre tabla y tabla
+            
+        return texto_final

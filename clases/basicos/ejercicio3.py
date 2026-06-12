@@ -18,5 +18,4 @@ class DistribucionNormal:
             (1/2) * ((self.x - self.mu) / self.sigma) ** 2
         )
 
-    def imprimir_fx(self):
-        print(f"fx = {self.fx}")
+    

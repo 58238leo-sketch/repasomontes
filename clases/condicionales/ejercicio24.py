@@ -14,9 +14,4 @@ class Taquilla:
         else:
             self.precio = 10
 
-    def imprimir_ticket(self):
-        print(f"\nEl cliente tiene {self.edad} años.")
-        if self.precio == 0:
-            print("¡La entrada es completamente gratis!")
-        else:
-            print(f"El precio de la entrada es de: {self.precio}€")
+    

@@ -19,11 +19,3 @@ class Circunferencia:
     def calcular_posicion(self):
         # Calcula la distancia entre el centro y el punto
         self.distancia = math.sqrt((self.x - self.xc)**2 + (self.y - self.yc)**2)
-
-    def imprimir_resultado(self):
-        if self.distancia < self.radio:
-            print("El punto está DENTRO de la circunferencia")
-        elif self.distancia > self.radio:
-            print("El punto está FUERA de la circunferencia")
-        else:
-            print("El punto está SOBRE la circunferencia")

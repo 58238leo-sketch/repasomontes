@@ -3,20 +3,14 @@ class Inversion:
         self.cantidad = cantidad
         self.interes_anual = interes_anual
         self.anios = anios
-        self.interes_decimal = 0.0
 
-    def leer_datos(self):
-        self.cantidad = float(input("¿Cantidad a invertir? "))
-        self.interes_anual = float(input("¿Interés anual (en %)? "))
-        self.anios = int(input("¿Número de años? "))
-
-    def calcular_interes(self):
-        # Convierte el porcentaje de interés a su representación decimal
-        self.interes_decimal = self.interes_anual / 100
-
-    def imprimir_progreso(self):
-        print("\n--- Progreso de la inversión año por año ---")
-        # Ciclo que calcula y muestra el capital obtenido en cada año
+    def generar_reporte_inversion(self):
+        interes_decimal = self.interes_anual / 100
+        texto_progreso = "--- Progreso de la inversión año por año ---\n"
+        
+        # Ciclo que calcula el capital obtenido en cada año
         for año in range(1, self.anios + 1):
-            capital_obtenido = self.cantidad * (1 + self.interes_decimal) ** año
-            print(f"Año {año}: ${capital_obtenido:.2f}")
+            capital_obtenido = self.cantidad * (1 + interes_decimal) ** año
+            texto_progreso += f"Año {año}: ${capital_obtenido:.2f}\n"
+            
+        return texto_progreso

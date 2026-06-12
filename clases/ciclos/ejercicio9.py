@@ -3,10 +3,10 @@ class RepetidorPalabra:
         self.palabra = palabra
         self.repeticiones = 10
 
-    def leer_datos(self):
-        self.palabra = input("Ingresa una palabra: ")
-
-    def imprimir_repeticiones(self):
-        # Ciclo para repetir la palabra la cantidad de veces guardada
+    def generar_repeticiones(self):
+        texto_acumulado = ""
+        # En lugar de print(), guardamos las palabras en una variable
         for i in range(self.repeticiones):
-            print(self.palabra)
+            texto_acumulado += f"{self.palabra}\n"
+            
+        return texto_acumulado

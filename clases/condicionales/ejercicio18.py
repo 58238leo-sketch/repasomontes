@@ -17,5 +17,4 @@ class AsignadorGrupo:
         else:
             self.grupo = "B"
 
-    def imprimir_resultado(self):
-        print(f"\nHola {self.nombre}, tu grupo correspondiente es el: {self.grupo}")
+    
